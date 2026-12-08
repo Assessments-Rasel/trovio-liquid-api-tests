@@ -28,7 +28,8 @@ export async function liquidGet(
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
     const start = Date.now();
     try {
-      const response = await request.get(path);
+      // Strip leading slash so Playwright resolves relative to the full baseURL path
+      const response = await request.get(path.replace(/^\//, ''));
       const body = await response.text();
 
       logResponse({

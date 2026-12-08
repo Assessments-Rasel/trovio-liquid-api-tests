@@ -5,7 +5,7 @@ export default defineConfig({
   timeout: 30_000,
   retries: process.env.CI ? 1 : 0,
   use: {
-    baseURL: 'https://blockstream.info/liquid/api',
+    baseURL: 'https://blockstream.info/liquid/api/',
     extraHTTPHeaders: { Accept: 'application/json' },
   },
   reporter: [['list'], ['html', { open: 'never' }]],
