@@ -15,8 +15,10 @@
 
 **Endpoints to probe:**
 
-- `GET /tx/{txid}` — full transaction with vout array
-- `GET /tx/{txid}/status` — confirmation info
+```bash
+curl -s "https://blockstream.info/liquid/api/tx/5ce71ca4d9d674cd27e33fda434914fc84f8390ae79c578989b3e6b95f7c94b7"
+curl -s "https://blockstream.info/liquid/api/tx/5ce71ca4d9d674cd27e33fda434914fc84f8390ae79c578989b3e6b95f7c94b7/status"
+```
 
 **Evidence needed:** At least one transaction with a mix of confidential and visible outputs. Confirm which fields appear on each output type and that confidential outputs never expose a plain `value` field.
 
@@ -28,10 +30,12 @@
 
 **Endpoints to probe:**
 
-- `GET /block/{hash}` — hash format validation
-- `GET /tx/{txid}` — txid format validation
-- `GET /block-height/{height}` — numeric validation
-- `GET /tx/{nonexistent_valid_txid}` — missing resource with valid format
+```bash
+curl -s -w "\nHTTP %{http_code}" "https://blockstream.info/liquid/api/block/not-a-valid-hash"
+curl -s -w "\nHTTP %{http_code}" "https://blockstream.info/liquid/api/tx/not-a-valid-txid"
+curl -s -w "\nHTTP %{http_code}" "https://blockstream.info/liquid/api/block-height/abc"
+curl -s -w "\nHTTP %{http_code}" "https://blockstream.info/liquid/api/tx/b41c92b0be155bd4ddf8bf69d760fc652e1ae85e92d054a4bcfb79e6ffc68f2a"
+```
 
 **Evidence needed:** Confirm 400 for format errors, 404 for valid-format missing resources, and inspect error message text for consistency.
 
