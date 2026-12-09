@@ -301,7 +301,7 @@ Standard library modules used: `node:assert/strict` (Node.js built-in).
 **How generated output was checked:**
 
 - Every test file was read and understood before being accepted; logic was not taken on trust.
-- All curl commands in `docs/manual-testing.md` were run live and their outputs compared against what was written — no fabricated responses.
+- All curl commands in `manual-testing.docx` were run live and their outputs compared against what was written — no fabricated responses.
 - The typecheck (`npm run typecheck`) and full test runs were executed and confirmed passing before committing.
 - The confidential-output assertions, 400/404 boundary logic, and fixture constants were verified against live API responses, not inferred from AI output alone.
 
